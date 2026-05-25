@@ -1,0 +1,99 @@
+﻿@page "/ventas/nueva"
+@page "/ventas/editar/{Id:int}"
+@rendermode InteractiveServer
+@inject IRepositorioVentas _repositorioVentas
+@inject NavigationManager _navigationManager
+
+<EditForm Model="_venta" FormName="frmVenta" OnValidSubmit="Guardar">
+    <DataAnnotationsValidator />
+
+    <div class="row mt-3">
+        <div class="col-2">
+            <label>Cliente</label>
+        </div>
+
+        <div class="col-10">
+            <InputNumber class="form-control" @bind-Value="_venta.Id_Cliente" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-2">
+            <label>Fecha</label>
+        </div>
+
+        <div class="col-10">
+            <InputDate class="form-control" @bind-Value="_venta.Fecha" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-2">
+            <label>Total</label>
+        </div>
+
+        <div class="col-10">
+            <InputNumber class="form-control" @bind-Value="_venta.Total" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-2">
+            <label>Estado</label>
+        </div>
+
+        <div class="col-10">
+            <InputSelect class="form-select" @bind-Value="_venta.Estado_Deuda">
+                @foreach (var c in Enum.GetValues<CategoriaDeuda>())
+                {
+                    <option value="@c">@c</option>
+                }
+            </InputSelect>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col">
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <button class="btn btn-danger ms-2" @onclick="Regresar">Cancelar</button>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    private Venta _venta = new Venta();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id > 0)
+        {
+            var venta = await _repositorioVentas.ObtenerVentaPorId(Id);
+            if (venta != null)
+            {
+                _venta = venta;
+            }
+        }
+    }
+
+    private async Task Guardar()
+    {
+        if (_venta == null) return;
+        if (Id > 0)
+        {
+            await _repositorioVentas.ActualizarVenta(_venta);
+        }
+        else
+        {
+            await _repositorioVentas.AgregarVenta(_venta);
+        }
+
+        _navigationManager.NavigateTo("/ventas");
+    }
+
+    private void Regresar()
+    {
+        _navigationManager.NavigateTo("/ventas");
+    }
+}

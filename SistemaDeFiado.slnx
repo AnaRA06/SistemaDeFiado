@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SistemaDeFiado/SistemaDeFiado.Client/SistemaDeFiado.Client.csproj" />
+  <Project Path="SistemaDeFiado/SistemaDeFiado/SistemaDeFiado.csproj" />
+</Solution>

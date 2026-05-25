@@ -1,0 +1,41 @@
+﻿@page "/pagos"
+@rendermode InteractiveServer
+@inject IRepositorioPagos _repositorioPagos
+@inject NavigationManager _navigationManager
+
+<PageTitle>Pagos</PageTitle>
+<h3>Pagos</h3>
+
+<button class="btn btn-primary mb-3" @onclick="@(() => _navigationManager.NavigateTo("/pagos/nuevo"))">Nuevo Pago</button>
+
+<QuickGrid Items="_pagos.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+    <PropertyColumn Property="@(p => p.Id_Venta)" Title="Venta" />
+    <PropertyColumn Property="@(p => p.Fecha_Pago)" Title="Fecha Pago" />
+    <PropertyColumn Property="@(p => p.Monto_Pago)" Title="Monto" />
+    <TemplateColumn Title="Actions">
+        <button class="btn btn-outline-primary" @onclick="@(() => Editar(context))">Editar</button>
+        <button class="btn btn-outline-danger" @onclick="@(() => Eliminar(context))">Eliminar</button>
+    </TemplateColumn>
+</QuickGrid>
+<Paginator State="_paginationState" />
+
+@code {
+    private List<Pago> _pagos = new List<Pago>();
+    private PaginationState _paginationState = new PaginationState { ItemsPerPage = 5 };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _pagos = await _repositorioPagos.ObtenerPagos();
+    }
+
+    private void Editar(Pago pago)
+    {
+        _navigationManager.NavigateTo($"/pagos/editar/{pago.Id_Pago}");
+    }
+
+    private async Task Eliminar(Pago pago)
+    {
+        await _repositorioPagos.EliminarPago(pago.Id_Pago);
+        _pagos.Remove(pago);
+    }
+}

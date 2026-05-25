@@ -1,0 +1,136 @@
+﻿@page "/clientes/nuevo"
+@page "/clientes/editar/{Id:int}"
+@rendermode InteractiveServer
+@inject IRepositorioClientes _repositorioClientes
+@inject NavigationManager _navigationManager
+
+<PageTitle>Clientes</PageTitle>
+<h3>Clientes</h3>
+
+@if (_error)
+{
+    <div class="alert alert-danger">No se encontró el cliente.</div>
+}
+else
+{
+    <EditForm Model="_cliente" FormName="frmCliente" OnValidSubmit="@(() => Guardar())">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label for="txtNombre" class="col-form-label">Nombre</label>
+            </div>
+
+            <div class="col-10">
+                <InputText class="form-control" id="txtNombre" @bind-Value="_cliente.Nombre" />
+                <ValidationMessage For="@(() => _cliente.Nombre)" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label for="txtTelefono" class="col-form-label">Teléfono</label>
+            </div>
+
+            <div class="col-10">
+                <InputText class="form-control" id="txtTelefono" @bind-Value="_cliente.Telefono" />
+                <ValidationMessage For="@(() => _cliente.Telefono)" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label for="txtDireccion" class="col-form-label"> Dirección </label>
+            </div>
+
+            <div class="col-10">
+                <InputText class="form-control" id="txtDireccion" @bind-Value="_cliente.Direccion" />
+                <ValidationMessage For="@(() => _cliente.Direccion)" />
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label for="txtFecha" class="col-form-label"> Fecha Registro </label>
+            </div>
+
+            <div class="col-10">
+                <InputDate class="form-control" id="txtFecha" @bind-Value="_cliente.Fecha_Registro" />
+                <ValidationMessage For="@(() => _cliente.Fecha_Registro)" />
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label for="cmbTipo" class="col-form-label">
+                    Tipo Cliente
+                </label>
+            </div>
+
+            <div class="col-10">
+                <InputSelect class="form-select" id="cmbTipo" @bind-Value="_cliente.Tipo_Cliente">
+                    <option value="">Seleccione...</option>
+                    @foreach (var tipo in Enum.GetValues<CategoriaCliente>())
+                    {
+                        <option value="@tipo">@tipo</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="@(() => _cliente.Tipo_Cliente)" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary ms-2" @onclick="@(() => _navigationManager.NavigateTo("/clientes"))">Cancelar</button>
+    </EditForm>
+}
+
+
+@code {
+    [Parameter]
+    public int? Id { get; set; }
+    private bool _error = false;
+    private Cliente _cliente = new Cliente
+    {
+        Fecha_Registro = DateTime.Now
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id.HasValue && Id.Value > 0)
+        {
+            var c = await _repositorioClientes.ObtenerClientePorId(Id.Value);
+            if (c == null)
+            {
+                _error = true;
+                _cliente = new Cliente();
+            }
+            else
+            {
+                _cliente = c;
+            }
+        }
+        else
+        {
+            _cliente = new Cliente
+            {
+                Fecha_Registro = DateTime.Now
+            };
+        }
+    }
+
+    private async Task Guardar()
+    {
+        if (_cliente == null) return;
+        if (Id.HasValue && Id.Value > 0)
+        {
+            await _repositorioClientes.ActualizarCliente(_cliente);
+        }
+        else
+        {
+            await _repositorioClientes.AgregarCliente(_cliente);
+        }
+        _navigationManager.NavigateTo("/clientes");
+    }
+}

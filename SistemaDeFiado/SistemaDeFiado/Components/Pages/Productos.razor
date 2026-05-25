@@ -1,0 +1,55 @@
+﻿@page "/productos"
+@rendermode InteractiveServer
+@inject IRepositorioProductos _repositorioProductos
+@inject NavigationManager _navigationManager
+
+<PageTitle>Productos</PageTitle>
+<h3>Listado de Productos</h3>
+
+<button class="btn btn-primary mb-3" @onclick="@(() => _navigationManager.NavigateTo("/productos/nuevo"))">Nuevo Producto</button>
+@if (_productos == null)
+{
+    <div class="spinner-border" role="status"> 
+        <span class="visually-hidden">Cargando</span>
+    </div>
+}
+else if (_productos.Count == 0)
+{
+    <div class="alert alert-info">No existen productos registrados.</div>
+}
+else
+{
+    <QuickGrid Items="_productos.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+        <PropertyColumn Property="@(p => p.Nombre_Producto)" Title="Producto" Sortable="true" />
+        <PropertyColumn Property="@(p => p.Categoria)" Title="Categoría" />
+        <PropertyColumn Property="@(p => p.Precio)"  Title="Precio" />
+        <PropertyColumn Property="@(p => p.Stock)" Title="Stock" />
+
+        <TemplateColumn Title="Actions">
+            <button class="btn btn-outline-primary" @onclick="@(() => Editar(context))">Editar</button>
+            <button class="btn btn-outline-danger" @onclick="@(() => Eliminar(context))">Eliminar</button>
+        </TemplateColumn>
+    </QuickGrid>
+    <Paginator State="_paginationState" />
+}
+
+@code {
+    private List<Producto> _productos = new List<Producto>();
+    private PaginationState _paginationState = new PaginationState { ItemsPerPage = 5 };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _productos = await _repositorioProductos.ObtenerProductos();
+    }
+
+    private void Editar(Producto producto)
+    {
+        _navigationManager.NavigateTo($"/productos/editar/{producto.Id_Producto}");
+    }
+
+    private async Task Eliminar(Producto producto)
+    {
+        await _repositorioProductos.EliminarProducto(producto.Id_Producto);
+        _productos.Remove(producto);
+    }
+}

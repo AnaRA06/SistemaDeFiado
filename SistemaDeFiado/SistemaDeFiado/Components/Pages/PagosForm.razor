@@ -1,0 +1,107 @@
+﻿@page "/pagos/nuevo"
+@page "/pagos/editar/{Id:int}"
+@rendermode InteractiveServer
+@inject IRepositorioPagos _repositorioPagos
+@inject IRepositorioVentas _repositorioVentas
+@inject NavigationManager _navigationManager
+
+<PageTitle>Pagos</PageTitle>
+<h3>Pagos</h3>
+
+@if (_error)
+{
+    <div class="alert alert-danger"><h2>No se encontró el pago.</h2></div>
+}
+else
+{
+    <EditForm Model="_pago" FormName="frmPago" OnValidSubmit="@(() => Guardar())">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Venta</label>
+            </div>
+
+            <div class="col-10">
+                <InputSelect class="form-select"  @bind-Value="_pago.Id_Venta">
+                    @foreach (var venta in _ventas)
+                    {
+                        <option value="@venta.Id_Venta">Venta #@venta.Id_Venta</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Fecha Pago</label>
+            </div>
+
+            <div class="col-10">
+                <InputDate class="form-control" @bind-Value="_pago.Fecha_Pago" />
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Monto</label>
+            </div>
+
+            <div class="col-10">
+                <InputNumber class="form-control" @bind-Value="_pago.Monto_Pago" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary ms-2" @onclick="@(() => _navigationManager.NavigateTo("/pagos"))">Cancelar</button>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public int? Id { get; set; }
+    private bool _error = false;
+    private Pago _pago = new Pago()
+    {
+        Fecha_Pago = DateTime.Now
+    };
+    private List<Venta> _ventas = new List<Venta>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ventas = await _repositorioVentas.ObtenerVentas();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id.HasValue && Id.Value > 0)
+        {
+            var p = await _repositorioPagos.ObtenerPagoPorId(Id.Value);
+
+            if (p == null)
+            {
+                _error = true;
+                _pago = new Pago();
+            }
+            else
+            {
+                _pago = p;
+            }
+        }
+    }
+
+    private async Task Guardar()
+    {
+        if (_pago == null) return;
+        if (Id.HasValue && Id.Value > 0)
+        {
+            await _repositorioPagos.ActualizarPago(_pago);
+        }
+        else
+        {
+            await _repositorioPagos.AgregarPago(_pago);
+        }
+        _navigationManager.NavigateTo("/pagos");
+    }
+}

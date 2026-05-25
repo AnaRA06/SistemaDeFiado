@@ -1,0 +1,47 @@
+﻿@page "/clientes"
+@rendermode InteractiveServer
+@inject NavigationManager _navigationManager
+@inject IRepositorioClientes _repositorioClientes
+
+<PageTitle>Clientes</PageTitle>
+<h3>Cliente</h3>
+
+<button class="btn btn-primary mb-3" @onclick="@(() => _navigationManager.NavigateTo("/clientes/nuevo"))">Nuevo Cliente</button>
+
+<QuickGrid Items="_clientes.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+    <PropertyColumn Property="@(p => p.Nombre)" Title="Nombre" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Telefono)" Title="Teléfono" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Direccion)" Title="Dirección" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Fecha_Registro)" Title="Fecha Registro" Sortable="true" />
+    <PropertyColumn Property="@(p => p.Tipo_Cliente)" Title="Tipo Cliente" Sortable="true" />
+    <TemplateColumn Title="Actions">
+        <button class="btn btn-outline-primary" @onclick="@(() => Edit(context))">Editar</button>
+        <button class="btn btn-outline-danger" @onclick="@(() => Delete(context))"> Eliminar</button>
+    </TemplateColumn>
+</QuickGrid>
+<Paginator State="_paginationState" />
+
+@code {
+    private List<Cliente> _clientes = new List<Cliente>();
+    private Cliente _cliente = new Cliente();
+    private PaginationState _paginationState = new PaginationState { ItemsPerPage = 5 };
+
+    override protected async Task OnInitializedAsync()
+    {
+        _clientes = await _repositorioClientes.ObtenerClientes();
+    }
+
+    private void Edit(Cliente cliente)
+    {
+        _navigationManager.NavigateTo($"/clientes/editar/{cliente.Id}");
+    }
+
+    private async Task Delete(Cliente cliente)
+    {
+        if (cliente != null)
+        {
+            await _repositorioClientes.EliminarCliente(cliente.Id);
+            _clientes.Remove(cliente);
+        }
+    }
+}

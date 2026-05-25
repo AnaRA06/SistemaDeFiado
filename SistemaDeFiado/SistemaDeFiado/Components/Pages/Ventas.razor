@@ -1,0 +1,55 @@
+﻿@page "/ventas"
+@rendermode InteractiveServer
+@inject IRepositorioVentas _repositorioVentas
+@inject NavigationManager _navigationManager
+
+<PageTitle>Ventas</PageTitle>
+<h3>Listado de Ventas</h3>
+
+<button class="btn btn-primary mb-3"
+        @onclick="@(() => _navigationManager.NavigateTo("/ventas/nueva"))">Nueva Venta</button>
+
+@if (_ventas == null)
+{
+    <div class="spinner-border"></div>
+}
+else if (_ventas.Count == 0)
+{
+    <div class="alert alert-info">No existen ventas registradas.</div>
+}
+else
+{
+    <QuickGrid Items="_ventas.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+        <PropertyColumn Property="@(v => v.Id_Cliente)" Title="Cliente" />
+        <PropertyColumn Property="@(v => v.Fecha)" Title="Fecha" />
+        <PropertyColumn Property="@(v => v.Total)" Title="Total" />
+        <PropertyColumn Property="@(v => v.Estado_Deuda)" Title="Estado" />
+
+        <TemplateColumn Title="Actions">
+            <button class="btn btn-outline-primary" @onclick="@(() => Editar(context))">Editar</button>
+            <button class="btn btn-outline-danger" @onclick="@(() => Eliminar(context))">Eliminar</button>
+        </TemplateColumn>
+    </QuickGrid>
+    <Paginator State="_paginationState" />
+}
+
+@code {
+    private List<Venta> _ventas = new List<Venta>();
+    private PaginationState _paginationState = new PaginationState { ItemsPerPage = 5 };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ventas = await _repositorioVentas.ObtenerVentas();
+    }
+
+    private void Editar(Venta venta)
+    {
+        _navigationManager.NavigateTo($"/ventas/editar/{venta.Id_Venta}");
+    }
+
+    private async Task Eliminar(Venta venta)
+    {
+        await _repositorioVentas.EliminarVenta(venta.Id_Venta);
+        _ventas.Remove(venta);
+    }
+}

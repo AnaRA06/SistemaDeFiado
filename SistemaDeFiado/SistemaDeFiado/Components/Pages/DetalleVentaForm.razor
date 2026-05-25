@@ -1,0 +1,130 @@
+﻿@page "/detalleventas/nuevo"
+@page "/detalleventas/editar/{Id:int}"
+@rendermode InteractiveServer
+@inject IRepositorioDetalleVenta _repositorioDetalleVentas
+@inject IRepositorioVentas _repositorioVentas
+@inject IRepositorioProductos _repositorioProductos
+@inject NavigationManager _navigationManager
+
+<PageTitle>Detalle Venta</PageTitle>
+<h3>Detalle Venta</h3>
+
+@if (_error)
+{
+    <div class="alert alert-danger"><h2>No se encontró el detalle de la venta.</h2></div>
+}
+else
+{
+    <EditForm Model="_detalle" FormName="frmDetalle" OnValidSubmit="@(() => Guardar())">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Venta</label>
+            </div>
+
+            <div class="col-10">
+                <InputSelect class="form-select" @bind-Value="_detalle.Id_Venta">
+                    @foreach (var v in _ventas)
+                    {
+                        <option value="@v.Id_Venta">Venta #@v.Id_Venta</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Producto</label>
+            </div>
+
+            <div class="col-10">
+                <InputSelect class="form-select" @bind-Value="_detalle.Id_Producto">
+                    @foreach (var p in _productos)
+                    {
+                        <option value="@p.Id_Producto">@p.Nombre_Producto</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Cantidad</label>
+            </div>
+
+            <div class="col-10">
+                <InputNumber class="form-control" @bind-Value="_detalle.Cantidad" />
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2"><label class="col-form-label">Precio Unidad</label>
+            </div>
+
+            <div class="col-10">
+                <InputNumber class="form-control" @bind-Value="_detalle.Precio_Unidad" />
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+            <div class="col-2">
+                <label class="col-form-label">Subtotal</label>
+            </div>
+
+            <div class="col-10">
+                <InputNumber class="form-control" @bind-Value="_detalle.Subtotal" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary ms-2" @onclick="@(() => _navigationManager.NavigateTo("/detalleventas"))">Cancelar</button>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public int? Id { get; set; }
+    private bool _error = false;
+    private DetalleVenta _detalle = new DetalleVenta();
+    private List<Venta> _ventas = new List<Venta>();
+    private List<Producto> _productos = new List<Producto>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ventas = await _repositorioVentas.ObtenerVentas();
+        _productos = await _repositorioProductos.ObtenerProductos();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id.HasValue && Id.Value > 0)
+        {
+            var d = await _repositorioDetalleVentas.ObtenerDetallePorId(Id.Value);
+            if (d == null)
+            {
+                _error = true;
+                _detalle = new DetalleVenta();
+            }
+            else
+            {
+                _detalle = d;
+            }
+        }
+    }
+
+    private async Task Guardar()
+    {
+        if (_detalle == null) return;
+        if (Id.HasValue && Id.Value > 0)
+        {
+            await _repositorioDetalleVentas.ActualizarDetalle(_detalle);
+        }
+        else
+        {
+            await _repositorioDetalleVentas.AgregarDetalle(_detalle);
+        }
+        _navigationManager.NavigateTo("/detalleventas");
+    }
+}

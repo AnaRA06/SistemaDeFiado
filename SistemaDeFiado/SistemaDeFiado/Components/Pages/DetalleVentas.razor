@@ -1,0 +1,45 @@
+﻿@page "/detalleventas"
+@rendermode InteractiveServer
+@inject IRepositorioDetalleVenta _repositorioDetalleVentas
+@inject NavigationManager _navigationManager
+
+<PageTitle>Detalle Venta</PageTitle>
+<h3>Detalle de Ventas</h3>
+
+<button class="btn btn-primary mb-3" @onclick="@(() => _navigationManager.NavigateTo("/detalleventas/nuevo"))">Nuevo Detalle</button>
+
+<QuickGrid TGridItem="DetalleVenta" Items="_detalles.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+    <PropertyColumn Property="@(d => d.Id_Venta)" Title="Venta" />
+    <PropertyColumn Property="@(d => d.Id_Producto)" Title="Producto" />
+    <PropertyColumn Property="@(d => d.Cantidad)" Title="Cantidad" />
+    <PropertyColumn Property="@(d => d.Precio_Unidad)" Title="Precio Unitario" />
+    <PropertyColumn Property="@(d => d.Subtotal)" Title="Subtotal" />
+
+    <TemplateColumn Title="Actions">
+        <button class="btn btn-outline-primary" @onclick="@(() => Editar(context))">Editar</button>
+        <button class="btn btn-outline-danger" @onclick="@(() => Eliminar(context))">Eliminar</button>
+    </TemplateColumn>
+</QuickGrid>
+<Paginator State="_paginationState" />
+
+@code {
+    private List<DetalleVenta> _detalles = new List<DetalleVenta>();
+    private PaginationState _paginationState = new PaginationState { ItemsPerPage = 5 };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _detalles = await _repositorioDetalleVentas.ObtenerDetalles();
+    }
+
+    private void Editar(DetalleVenta detalle)
+    {
+        _navigationManager.NavigateTo($"/detalleventas/editar/{detalle.Id_Detalle}");
+    }
+
+    private async Task Eliminar(DetalleVenta detalle)
+    {
+        await _repositorioDetalleVentas.EliminarDetalle(detalle.Id_Detalle);
+
+        _detalles.Remove(detalle);
+    }
+}

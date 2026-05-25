@@ -1,0 +1,118 @@
+﻿@page "/productos/nuevo"
+@page "/productos/editar/{Id:int}"
+@rendermode InteractiveServer
+@inject IRepositorioProductos _repositorioProductos
+@inject NavigationManager _navigationManager
+
+@if (_error)
+{
+    <div class="alert alert-danger"><h2>El producto no existe.</h2></div>
+    <button class="btn btn-danger" @onclick="Regresar">Regresar</button>
+}
+else
+{
+    <EditForm Model="_producto" FormName="frmProducto" OnValidSubmit="Guardar">
+        <DataAnnotationsValidator />
+
+        <div class="row align-items-center">
+            <div class="col col-2">
+                <label class="col-form-label">Producto</label>
+            </div>
+
+            <div class="col col-10">
+                <InputText class="form-control" @bind-Value="_producto.Nombre_Producto" />
+                <ValidationMessage For="@(() => _producto.Nombre_Producto)" />
+            </div>
+        </div>
+
+        <div class="row mt-3 align-items-center">
+            <div class="col col-2">
+                <label class="col-form-label">Categoría</label>
+            </div>
+
+            <div class="col col-10">
+                <InputSelect class="form-select" @bind-Value="_producto.Categoria">
+                    @foreach (var c in Enum.GetValues<CategoriaProducto>())
+                    {
+                        <option value="@c">@c</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="@(() => _producto.Categoria)" />
+            </div>
+        </div>
+
+        <div class="row mt-3 align-items-center">
+            <div class="col col-2">
+                <label class="col-form-label">Precio</label>
+            </div>
+
+            <div class="col col-10">
+                <InputNumber class="form-control" @bind-Value="_producto.Precio" />
+                <ValidationMessage For="@(() => _producto.Precio)" />
+            </div>
+
+        </div>
+
+        <div class="row mt-3 align-items-center">
+            <div class="col col-2">
+                <label class="col-form-label">Stock</label>
+            </div>
+
+            <div class="col col-10">
+                <InputNumber class="form-control" @bind-Value="_producto.Stock" />
+                <ValidationMessage For="@(() => _producto.Stock)" />
+            </div>
+
+        </div>
+
+        <div class="row mt-3">
+            <div class="col">
+                <button class="btn btn-primary me-3" type="submit">Guardar</button>
+                <button class="btn btn-danger" @onclick="Regresar">Cancelar</button>
+            </div>
+        </div>
+    </EditForm>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+    private Producto _producto = new Producto();
+    private bool _error = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id > 0)
+        {
+            var producto = await _repositorioProductos.ObtenerProductoPorId(Id);
+
+            if (producto != null)
+            {
+                _producto = producto;
+            }
+            else
+            {
+                _error = true;
+            }
+        }
+    }
+
+    private async Task Guardar()
+    {
+        if (Id > 0)
+        {
+            await _repositorioProductos.ActualizarProducto(_producto);
+        }
+        else
+        {
+            await _repositorioProductos.AgregarProducto(_producto);
+        }
+        _navigationManager.NavigateTo("/productos");
+    }
+
+    private void Regresar()
+    {
+        _navigationManager.NavigateTo("/productos");
+    }
+}
