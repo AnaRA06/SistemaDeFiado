@@ -13,8 +13,9 @@ namespace SistemaDeFiado.Data
         [Required(ErrorMessage = "Debe seleccionar el campo Categoria.")]
         public CategoriaProducto Categoria { get; set; }
         [Required(ErrorMessage = "El campo Precio es obligatorio.")]
-        public decimal Precio { get; set; }
-        public int Stock { get; set; }
+        public decimal? Precio { get; set; }
+        [Required(ErrorMessage = "El campo Stock es obligatorio.")]
+        public int? Stock { get; set; }
         virtual public List<DetalleVenta>? DetallesVenta { get; set; }
     }
 }

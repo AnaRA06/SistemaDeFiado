@@ -2,7 +2,7 @@
 {
     public enum CategoriaProducto
     {
-        Lacteos,
+        Lácteos,
         Bebidas,
         Abarrotes,
         Panaderia,

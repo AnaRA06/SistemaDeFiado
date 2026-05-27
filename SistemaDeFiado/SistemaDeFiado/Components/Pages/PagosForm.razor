@@ -16,7 +16,6 @@ else
 {
     <EditForm Model="_pago" FormName="frmPago" OnValidSubmit="@(() => Guardar())">
         <DataAnnotationsValidator />
-        <ValidationSummary />
 
         <div class="row mb-3 align-items-center">
             <div class="col-2">
@@ -30,6 +29,7 @@ else
                         <option value="@venta.Id_Venta">Venta #@venta.Id_Venta</option>
                     }
                 </InputSelect>
+                <ValidationMessage For="@(() => _pago.Id_Venta)" />
             </div>
         </div>
 
@@ -40,6 +40,7 @@ else
 
             <div class="col-10">
                 <InputDate class="form-control" @bind-Value="_pago.Fecha_Pago" />
+                <ValidationMessage For="@(() => _pago.Fecha_Pago)" />
             </div>
         </div>
 
@@ -50,11 +51,12 @@ else
 
             <div class="col-10">
                 <InputNumber class="form-control" @bind-Value="_pago.Monto_Pago" />
+                <ValidationMessage For="@(() => _pago.Monto_Pago)" />
             </div>
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar</button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="@(() => _navigationManager.NavigateTo("/pagos"))">Cancelar</button>
+        <button type="button" class="btn btn-danger ms-2" @onclick="@(() => _navigationManager.NavigateTo("/pagos"))">Cancelar</button>
     </EditForm>
 }
 
@@ -82,7 +84,10 @@ else
             if (p == null)
             {
                 _error = true;
-                _pago = new Pago();
+                _pago = new Pago()
+                {
+                    Fecha_Pago = DateTime.Now
+                };
             }
             else
             {

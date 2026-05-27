@@ -17,7 +17,6 @@ else
 {
     <EditForm Model="_detalle" FormName="frmDetalle" OnValidSubmit="@(() => Guardar())">
         <DataAnnotationsValidator />
-        <ValidationSummary />
 
         <div class="row mb-3 align-items-center">
             <div class="col-2">
@@ -28,9 +27,10 @@ else
                 <InputSelect class="form-select" @bind-Value="_detalle.Id_Venta">
                     @foreach (var v in _ventas)
                     {
-                        <option value="@v.Id_Venta">Venta #@v.Id_Venta</option>
+                        <option value="@v.Id_Venta">Venta @v.Id_Venta</option>
                     }
                 </InputSelect>
+                <ValidationMessage For="@(() => _detalle.Id_Venta)" />
             </div>
         </div>
 
@@ -46,6 +46,7 @@ else
                         <option value="@p.Id_Producto">@p.Nombre_Producto</option>
                     }
                 </InputSelect>
+                <ValidationMessage For="@(() => _detalle.Id_Producto)" />
             </div>
         </div>
 
@@ -56,6 +57,7 @@ else
 
             <div class="col-10">
                 <InputNumber class="form-control" @bind-Value="_detalle.Cantidad" />
+                <ValidationMessage For="@(() => _detalle.Cantidad)" />
             </div>
         </div>
 
@@ -65,6 +67,7 @@ else
 
             <div class="col-10">
                 <InputNumber class="form-control" @bind-Value="_detalle.Precio_Unidad" />
+                <ValidationMessage For="@(() => _detalle.Precio_Unidad)" />
             </div>
         </div>
 
@@ -75,11 +78,12 @@ else
 
             <div class="col-10">
                 <InputNumber class="form-control" @bind-Value="_detalle.Subtotal" />
+                <ValidationMessage For="@(() => _detalle.Subtotal)" />
             </div>
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar</button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="@(() => _navigationManager.NavigateTo("/detalleventas"))">Cancelar</button>
+        <button type="button" class="btn btn-danger ms-2" @onclick="@(() => _navigationManager.NavigateTo("/detalleventas"))">Cancelar</button>
     </EditForm>
 }
 

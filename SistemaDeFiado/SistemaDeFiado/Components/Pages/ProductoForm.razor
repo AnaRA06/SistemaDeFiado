@@ -11,7 +11,7 @@
 }
 else
 {
-    <EditForm Model="_producto" FormName="frmProducto" OnValidSubmit="Guardar">
+    <EditForm Model="_producto" FormName="frmProducto" OnValidSubmit="@(() => Guardar())">
         <DataAnnotationsValidator />
 
         <div class="row align-items-center">

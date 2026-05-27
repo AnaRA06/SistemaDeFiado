@@ -15,7 +15,7 @@
     <PropertyColumn Property="@(d => d.Precio_Unidad)" Title="Precio Unitario" />
     <PropertyColumn Property="@(d => d.Subtotal)" Title="Subtotal" />
 
-    <TemplateColumn Title="Actions">
+    <TemplateColumn Title="Acciones">
         <button class="btn btn-outline-primary" @onclick="@(() => Editar(context))">Editar</button>
         <button class="btn btn-outline-danger" @onclick="@(() => Eliminar(context))">Eliminar</button>
     </TemplateColumn>

@@ -25,7 +25,7 @@ else
         <PropertyColumn Property="@(p => p.Precio)"  Title="Precio" />
         <PropertyColumn Property="@(p => p.Stock)" Title="Stock" />
 
-        <TemplateColumn Title="Actions">
+        <TemplateColumn Title="Acciones">
             <button class="btn btn-outline-primary" @onclick="@(() => Editar(context))">Editar</button>
             <button class="btn btn-outline-danger" @onclick="@(() => Eliminar(context))">Eliminar</button>
         </TemplateColumn>

@@ -4,7 +4,7 @@
 @inject IRepositorioClientes _repositorioClientes
 
 <PageTitle>Clientes</PageTitle>
-<h3>Cliente</h3>
+<h3>Listado de Clientes</h3>
 
 <button class="btn btn-primary mb-3" @onclick="@(() => _navigationManager.NavigateTo("/clientes/nuevo"))">Nuevo Cliente</button>
 
@@ -14,7 +14,7 @@
     <PropertyColumn Property="@(p => p.Direccion)" Title="Dirección" Sortable="true" />
     <PropertyColumn Property="@(p => p.Fecha_Registro)" Title="Fecha Registro" Sortable="true" />
     <PropertyColumn Property="@(p => p.Tipo_Cliente)" Title="Tipo Cliente" Sortable="true" />
-    <TemplateColumn Title="Actions">
+    <TemplateColumn Title="Acciones">
         <button class="btn btn-outline-primary" @onclick="@(() => Edit(context))">Editar</button>
         <button class="btn btn-outline-danger" @onclick="@(() => Delete(context))"> Eliminar</button>
     </TemplateColumn>

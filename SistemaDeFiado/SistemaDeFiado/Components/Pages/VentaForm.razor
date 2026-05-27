@@ -3,8 +3,9 @@
 @rendermode InteractiveServer
 @inject IRepositorioVentas _repositorioVentas
 @inject NavigationManager _navigationManager
+@inject IRepositorioClientes _repositorioClientes
 
-<EditForm Model="_venta" FormName="frmVenta" OnValidSubmit="Guardar">
+<EditForm Model="_venta" FormName="frmVenta" OnValidSubmit="@(() => Guardar())">
     <DataAnnotationsValidator />
 
     <div class="row mt-3">
@@ -12,8 +13,14 @@
             <label>Cliente</label>
         </div>
 
-        <div class="col-10">
-            <InputNumber class="form-control" @bind-Value="_venta.Id_Cliente" />
+        <div class="col-10">           
+            <InputSelect class="form-select" @bind-Value="_venta.Id_Cliente">
+                @foreach (var c in _clientes)
+                {
+                    <option value="@c.Id">Cliente @c.Id</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="@(() => _venta.Id_Cliente)" />
         </div>
     </div>
 
@@ -24,6 +31,7 @@
 
         <div class="col-10">
             <InputDate class="form-control" @bind-Value="_venta.Fecha" />
+            <ValidationMessage For="@(() => _venta.Fecha)" />
         </div>
     </div>
 
@@ -34,6 +42,7 @@
 
         <div class="col-10">
             <InputNumber class="form-control" @bind-Value="_venta.Total" />
+            <ValidationMessage For="@(() => _venta.Total)" />
         </div>
     </div>
 
@@ -49,6 +58,7 @@
                     <option value="@c">@c</option>
                 }
             </InputSelect>
+            <ValidationMessage For="@(() => _venta.Estado_Deuda)" />
         </div>
     </div>
 
@@ -63,10 +73,15 @@
 @code {
     [Parameter]
     public int Id { get; set; }
-    private Venta _venta = new Venta();
+    private List<Cliente> _clientes = new List<Cliente>();
+    private Venta _venta = new Venta()
+    {
+        Fecha = DateTime.Now
+    };
 
     protected override async Task OnInitializedAsync()
     {
+        _clientes = await _repositorioClientes.ObtenerClientes();
         if (Id > 0)
         {
             var venta = await _repositorioVentas.ObtenerVentaPorId(Id);

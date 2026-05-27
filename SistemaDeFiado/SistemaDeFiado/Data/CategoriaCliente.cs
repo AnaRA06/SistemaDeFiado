@@ -3,6 +3,6 @@
     public enum CategoriaCliente
     {
         Confiable,
-        RiesgoMora
+        Riesgo_de_Mora
     }
 }
