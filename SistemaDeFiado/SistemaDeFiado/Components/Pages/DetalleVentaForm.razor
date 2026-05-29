@@ -24,13 +24,13 @@ else
             </div>
 
             <div class="col-10">
-                <InputSelect class="form-select" @bind-Value="_detalle.Id_Venta">
+                <InputSelect class="form-select" @bind-Value="_detalle.VentaId">
                     @foreach (var v in _ventas)
                     {
                         <option value="@v.Id_Venta">Venta @v.Id_Venta</option>
                     }
                 </InputSelect>
-                <ValidationMessage For="@(() => _detalle.Id_Venta)" />
+                <ValidationMessage For="@(() => _detalle.VentaId)" />
             </div>
         </div>
 
@@ -40,13 +40,13 @@ else
             </div>
 
             <div class="col-10">
-                <InputSelect class="form-select" @bind-Value="_detalle.Id_Producto">
+                <InputSelect class="form-select" @bind-Value="_detalle.ProductoId">
                     @foreach (var p in _productos)
                     {
                         <option value="@p.Id_Producto">@p.Nombre_Producto</option>
                     }
                 </InputSelect>
-                <ValidationMessage For="@(() => _detalle.Id_Producto)" />
+                <ValidationMessage For="@(() => _detalle.ProductoId)" />
             </div>
         </div>
 

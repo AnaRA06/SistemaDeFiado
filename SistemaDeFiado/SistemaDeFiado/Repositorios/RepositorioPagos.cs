@@ -15,7 +15,7 @@ namespace SistemaDeFiado.Repositorios
 
         public async Task<List<Pago>> ObtenerPagos()
         {
-            return await _context.Pagos.ToListAsync();
+            return await _context.Pagos.Include(v => v.Venta).ToListAsync();
         }
 
         public async Task<Pago?> ObtenerPagoPorId(int id)

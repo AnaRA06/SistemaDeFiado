@@ -14,13 +14,13 @@
         </div>
 
         <div class="col-10">           
-            <InputSelect class="form-select" @bind-Value="_venta.Id_Cliente">
+            <InputSelect class="form-select" @bind-Value="_venta.ClienteId">
                 @foreach (var c in _clientes)
                 {
                     <option value="@c.Id">Cliente @c.Id</option>
                 }
             </InputSelect>
-            <ValidationMessage For="@(() => _venta.Id_Cliente)" />
+            <ValidationMessage For="@(() => _venta.ClienteId)" />
         </div>
     </div>
 

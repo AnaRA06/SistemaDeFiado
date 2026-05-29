@@ -14,7 +14,7 @@ namespace SistemaDeFiado.Data
         [Required(ErrorMessage = "Debe seleccionar el campo Estado_Deuda.")]
         public CategoriaDeuda Estado_Deuda { get; set; }
         [Required(ErrorMessage = "El campo Id_Cliente es obligatorio.")]
-        public int Id_Cliente { get; set; }
+        public int ClienteId { get; set; }
         virtual public Cliente? Cliente { get; set; }
         virtual public List<DetalleVenta>? DetallesVenta { get; set; }
         virtual public List<Pago>? Pagos { get; set; }

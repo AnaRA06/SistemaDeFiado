@@ -15,7 +15,7 @@ namespace SistemaDeFiado.Repositorios
 
         public async Task<List<DetalleVenta>> ObtenerDetalles()
         {
-            return await _context.DetalleVenta.ToListAsync();
+            return await _context.DetalleVenta.Include(p => p.Producto).Include(v => v.Venta).ToListAsync();
         }
 
         public async Task<DetalleVenta?> ObtenerDetallePorId(int id)

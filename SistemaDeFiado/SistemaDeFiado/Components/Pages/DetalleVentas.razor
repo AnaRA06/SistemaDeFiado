@@ -9,8 +9,8 @@
 <button class="btn btn-primary mb-3" @onclick="@(() => _navigationManager.NavigateTo("/detalleventas/nuevo"))">Nuevo Detalle</button>
 
 <QuickGrid TGridItem="DetalleVenta" Items="_detalles.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
-    <PropertyColumn Property="@(d => d.Id_Venta)" Title="Venta" />
-    <PropertyColumn Property="@(d => d.Id_Producto)" Title="Producto" />
+    <PropertyColumn Property="@(d => d.VentaId)" Title="Venta" />
+    <PropertyColumn Property="@(d => d.ProductoId)" Title="Producto" />
     <PropertyColumn Property="@(d => d.Cantidad)" Title="Cantidad" />
     <PropertyColumn Property="@(d => d.Precio_Unidad)" Title="Precio Unitario" />
     <PropertyColumn Property="@(d => d.Subtotal)" Title="Subtotal" />

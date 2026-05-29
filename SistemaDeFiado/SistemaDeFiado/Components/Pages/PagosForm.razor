@@ -23,13 +23,13 @@ else
             </div>
 
             <div class="col-10">
-                <InputSelect class="form-select"  @bind-Value="_pago.Id_Venta">
+                <InputSelect class="form-select"  @bind-Value="_pago.VentaId">
                     @foreach (var venta in _ventas)
                     {
                         <option value="@venta.Id_Venta">Venta #@venta.Id_Venta</option>
                     }
                 </InputSelect>
-                <ValidationMessage For="@(() => _pago.Id_Venta)" />
+                <ValidationMessage For="@(() => _pago.VentaId)" />
             </div>
         </div>
 

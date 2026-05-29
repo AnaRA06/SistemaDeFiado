@@ -13,10 +13,10 @@ namespace SistemaDeFiado.Data
         [Required(ErrorMessage = "El campo Subtotal es obligatorio.")]
         public decimal? Subtotal { get; set; }
         [Required(ErrorMessage = "El campo Id_Producto es obligatorio.")]
-        public int Id_Producto { get; set; }
+        public int ProductoId { get; set; }
         virtual public Producto? Producto { get; set; }
         [Required(ErrorMessage = "El campo Id_Venta es obligatorio.")]
-        public int Id_Venta { get; set; }
+        public int VentaId { get; set; }
         virtual public Venta? Venta { get; set; }
     }
 }

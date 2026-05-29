@@ -66,29 +66,23 @@ namespace SistemaDeFiado.Migrations
                     b.Property<decimal>("Cantidad")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("Id_Producto")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Id_Venta")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("Precio_Unidad")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int?>("ProductoId_Producto")
+                    b.Property<int>("ProductoId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("Subtotal")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int?>("VentaId_Venta")
+                    b.Property<int>("VentaId")
                         .HasColumnType("int");
 
                     b.HasKey("Id_Detalle");
 
-                    b.HasIndex("ProductoId_Producto");
+                    b.HasIndex("ProductoId");
 
-                    b.HasIndex("VentaId_Venta");
+                    b.HasIndex("VentaId");
 
                     b.ToTable("DetalleVenta");
                 });
@@ -104,18 +98,15 @@ namespace SistemaDeFiado.Migrations
                     b.Property<DateTime>("Fecha_Pago")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Id_Venta")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("Monto_Pago")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int?>("VentaId_Venta")
+                    b.Property<int>("VentaId")
                         .HasColumnType("int");
 
                     b.HasKey("Id_Pago");
 
-                    b.HasIndex("VentaId_Venta");
+                    b.HasIndex("VentaId");
 
                     b.ToTable("Pagos");
                 });
@@ -155,7 +146,7 @@ namespace SistemaDeFiado.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id_Venta"));
 
-                    b.Property<int?>("ClienteId")
+                    b.Property<int>("ClienteId")
                         .HasColumnType("int");
 
                     b.Property<int>("Estado_Deuda")
@@ -163,9 +154,6 @@ namespace SistemaDeFiado.Migrations
 
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
-
-                    b.Property<int>("Id_Cliente")
-                        .HasColumnType("int");
 
                     b.Property<decimal>("Total")
                         .HasColumnType("decimal(18,2)");
@@ -181,11 +169,15 @@ namespace SistemaDeFiado.Migrations
                 {
                     b.HasOne("SistemaDeFiado.Data.Producto", "Producto")
                         .WithMany("DetallesVenta")
-                        .HasForeignKey("ProductoId_Producto");
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("SistemaDeFiado.Data.Venta", "Venta")
                         .WithMany("DetallesVenta")
-                        .HasForeignKey("VentaId_Venta");
+                        .HasForeignKey("VentaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Producto");
 
@@ -196,7 +188,9 @@ namespace SistemaDeFiado.Migrations
                 {
                     b.HasOne("SistemaDeFiado.Data.Venta", "Venta")
                         .WithMany("Pagos")
-                        .HasForeignKey("VentaId_Venta");
+                        .HasForeignKey("VentaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Venta");
                 });
@@ -205,7 +199,9 @@ namespace SistemaDeFiado.Migrations
                 {
                     b.HasOne("SistemaDeFiado.Data.Cliente", "Cliente")
                         .WithMany()
-                        .HasForeignKey("ClienteId");
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Cliente");
                 });
