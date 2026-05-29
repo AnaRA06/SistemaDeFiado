@@ -47,8 +47,9 @@ namespace SistemaDeFiado.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<int>("Tipo_Cliente")
-                        .HasColumnType("int");
+                    b.Property<string>("Tipo_Cliente")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -198,12 +199,17 @@ namespace SistemaDeFiado.Migrations
             modelBuilder.Entity("SistemaDeFiado.Data.Venta", b =>
                 {
                     b.HasOne("SistemaDeFiado.Data.Cliente", "Cliente")
-                        .WithMany()
+                        .WithMany("Ventas")
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("SistemaDeFiado.Data.Cliente", b =>
+                {
+                    b.Navigation("Ventas");
                 });
 
             modelBuilder.Entity("SistemaDeFiado.Data.Producto", b =>

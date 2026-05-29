@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SistemaDeFiado.Migrations
 {
     /// <inheritdoc />
-    public partial class Inicial : Migration
+    public partial class inicialactualizada : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,7 +21,7 @@ namespace SistemaDeFiado.Migrations
                     Telefono = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false),
                     Direccion = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Fecha_Registro = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Tipo_Cliente = table.Column<int>(type: "int", nullable: false)
+                    Tipo_Cliente = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -53,8 +53,7 @@ namespace SistemaDeFiado.Migrations
                     Total = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Fecha = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Estado_Deuda = table.Column<int>(type: "int", nullable: false),
-                    Id_Cliente = table.Column<int>(type: "int", nullable: false),
-                    ClienteId = table.Column<int>(type: "int", nullable: true)
+                    ClienteId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -63,7 +62,8 @@ namespace SistemaDeFiado.Migrations
                         name: "FK_Ventas_Clientes_ClienteId",
                         column: x => x.ClienteId,
                         principalTable: "Clientes",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -75,24 +75,24 @@ namespace SistemaDeFiado.Migrations
                     Cantidad = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Precio_Unidad = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Subtotal = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Id_Producto = table.Column<int>(type: "int", nullable: false),
-                    ProductoId_Producto = table.Column<int>(type: "int", nullable: true),
-                    Id_Venta = table.Column<int>(type: "int", nullable: false),
-                    VentaId_Venta = table.Column<int>(type: "int", nullable: true)
+                    ProductoId = table.Column<int>(type: "int", nullable: false),
+                    VentaId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_DetalleVenta", x => x.Id_Detalle);
                     table.ForeignKey(
-                        name: "FK_DetalleVenta_Productos_ProductoId_Producto",
-                        column: x => x.ProductoId_Producto,
+                        name: "FK_DetalleVenta_Productos_ProductoId",
+                        column: x => x.ProductoId,
                         principalTable: "Productos",
-                        principalColumn: "Id_Producto");
+                        principalColumn: "Id_Producto",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_DetalleVenta_Ventas_VentaId_Venta",
-                        column: x => x.VentaId_Venta,
+                        name: "FK_DetalleVenta_Ventas_VentaId",
+                        column: x => x.VentaId,
                         principalTable: "Ventas",
-                        principalColumn: "Id_Venta");
+                        principalColumn: "Id_Venta",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -103,33 +103,33 @@ namespace SistemaDeFiado.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Fecha_Pago = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Monto_Pago = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Id_Venta = table.Column<int>(type: "int", nullable: false),
-                    VentaId_Venta = table.Column<int>(type: "int", nullable: true)
+                    VentaId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Pagos", x => x.Id_Pago);
                     table.ForeignKey(
-                        name: "FK_Pagos_Ventas_VentaId_Venta",
-                        column: x => x.VentaId_Venta,
+                        name: "FK_Pagos_Ventas_VentaId",
+                        column: x => x.VentaId,
                         principalTable: "Ventas",
-                        principalColumn: "Id_Venta");
+                        principalColumn: "Id_Venta",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_DetalleVenta_ProductoId_Producto",
+                name: "IX_DetalleVenta_ProductoId",
                 table: "DetalleVenta",
-                column: "ProductoId_Producto");
+                column: "ProductoId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_DetalleVenta_VentaId_Venta",
+                name: "IX_DetalleVenta_VentaId",
                 table: "DetalleVenta",
-                column: "VentaId_Venta");
+                column: "VentaId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Pagos_VentaId_Venta",
+                name: "IX_Pagos_VentaId",
                 table: "Pagos",
-                column: "VentaId_Venta");
+                column: "VentaId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Ventas_ClienteId",

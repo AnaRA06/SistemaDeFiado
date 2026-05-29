@@ -64,6 +64,7 @@ else
     [Parameter]
     public int? Id { get; set; }
     private bool _error = false;
+    private string _mensajeError = string.Empty;
     private Pago _pago = new Pago()
     {
         Fecha_Pago = DateTime.Now
@@ -99,6 +100,19 @@ else
     private async Task Guardar()
     {
         if (_pago == null) return;
+
+        var venta = await _repositorioVentas.ObtenerVentaPorId(_pago.VentaId);
+
+        if (_pago.Monto_Pago > venta.Total)
+        {
+            _mensajeError = "El pago no puede ser mayor a la deuda pendiente.";
+            return;
+        }
+
+        venta.Total -= _pago.Monto_Pago ?? 0;
+
+        await _repositorioVentas.ActualizarVenta(venta);
+
         if (Id.HasValue && Id.Value > 0)
         {
             await _repositorioPagos.ActualizarPago(_pago);

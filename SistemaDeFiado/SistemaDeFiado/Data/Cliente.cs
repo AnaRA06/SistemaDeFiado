@@ -17,6 +17,7 @@ namespace SistemaDeFiado.Data
         [Required(ErrorMessage = "El campo Fecha_Registro es obligatorio.")]
         public DateTime Fecha_Registro {get; set;}
         [Required(ErrorMessage = "Debe seleccionar Tipo_Cliente.")]
-        public CategoriaCliente Tipo_Cliente { get; set; }
+        public string Tipo_Cliente { get; set; } = string.Empty;
+        public ICollection<Venta>? Ventas { get; set; }
     }
 }

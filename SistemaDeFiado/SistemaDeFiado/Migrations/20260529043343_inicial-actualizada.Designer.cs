@@ -12,8 +12,8 @@ using SistemaDeFiado.Data;
 namespace SistemaDeFiado.Migrations
 {
     [DbContext(typeof(DirectorioDBContext))]
-    [Migration("20260529000012_actualizada")]
-    partial class actualizada
+    [Migration("20260529043343_inicial-actualizada")]
+    partial class inicialactualizada
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -201,12 +201,17 @@ namespace SistemaDeFiado.Migrations
             modelBuilder.Entity("SistemaDeFiado.Data.Venta", b =>
                 {
                     b.HasOne("SistemaDeFiado.Data.Cliente", "Cliente")
-                        .WithMany()
+                        .WithMany("Ventas")
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("SistemaDeFiado.Data.Cliente", b =>
+                {
+                    b.Navigation("Ventas");
                 });
 
             modelBuilder.Entity("SistemaDeFiado.Data.Producto", b =>

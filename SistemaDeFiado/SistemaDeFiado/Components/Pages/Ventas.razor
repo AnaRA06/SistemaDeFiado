@@ -20,6 +20,7 @@ else if (_ventas.Count == 0)
 else
 {
     <QuickGrid Items="_ventas.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+        <PropertyColumn Property="@(v => v.Id_Venta)" Title="ID" Sortable="true" />
         <PropertyColumn Property="@(v => v.Cliente.Nombre)" Title="Cliente" />
         <PropertyColumn Property="@(v => v.Fecha)" Title="Fecha" />
         <PropertyColumn Property="@(v => v.Total)" Title="Total" />

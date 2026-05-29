@@ -70,13 +70,7 @@ else
             </div>
 
             <div class="col-10">
-                <InputSelect class="form-select" id="cmbTipo" @bind-Value="_cliente.Tipo_Cliente">
-                    <option value="">Seleccione...</option>
-                    @foreach (var tipo in Enum.GetValues<CategoriaCliente>())
-                    {
-                        <option value="@tipo">@tipo</option>
-                    }
-                </InputSelect>
+                <InputText class="form-control" id="txtTipo" @bind-Value="_cliente.Tipo_Cliente" />
                 <ValidationMessage For="@(() => _cliente.Tipo_Cliente)" />
             </div>
         </div>

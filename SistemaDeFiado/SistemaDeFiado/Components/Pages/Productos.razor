@@ -20,6 +20,7 @@ else if (_productos.Count == 0)
 else
 {
     <QuickGrid Items="_productos.AsQueryable()" Class="table table-striped" Pagination="_paginationState">
+        <PropertyColumn Property="@(p => p.Id_Producto)" Title="ID" Sortable="true" />
         <PropertyColumn Property="@(p => p.Nombre_Producto)" Title="Producto" Sortable="true" />
         <PropertyColumn Property="@(p => p.Categoria)" Title="Categoría" />
         <PropertyColumn Property="@(p => p.Precio)"  Title="Precio" />

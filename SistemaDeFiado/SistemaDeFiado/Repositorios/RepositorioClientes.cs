@@ -15,7 +15,7 @@ namespace SistemaDeFiado.Repositorios
 
         public async Task<List<Cliente>> ObtenerClientes()
         {
-            return await _context.Clientes.ToListAsync();
+            return await _context.Clientes.Include(c => c.Ventas).ToListAsync();
         }
 
         public async Task<Cliente?> ObtenerClientePorId(int id)
@@ -31,12 +31,19 @@ namespace SistemaDeFiado.Repositorios
 
         public async Task EliminarCliente(int id)
         {
-            var cliente = await _context.Clientes.FindAsync(id);
+            var cliente = await _context.Clientes
+                .Include(c => c.Ventas)
+                .FirstOrDefaultAsync(c => c.Id == id);
 
             if (cliente != null)
             {
-                _context.Clientes.Remove(cliente);
-                await _context.SaveChangesAsync();
+                bool tieneDeudas = cliente.Ventas.Any(v => v.Total > 0);
+
+                if (!tieneDeudas)
+                {
+                    _context.Clientes.Remove(cliente);
+                    await _context.SaveChangesAsync();
+                }
             }
         }
     }
